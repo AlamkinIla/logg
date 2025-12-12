@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h2>Вход в систему</h2>
+
+<p><a href="{% provider_login_url 'yandex' %}">Войти через Яндекс</a></p>
+
+<form method="post" action="{% url 'account_login' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Войти</button>
+</form>
+{% endblock %}

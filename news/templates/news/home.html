@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block content %}
+<h1>Новости</h1>
+
+<!-- Кнопки для регистрации и входа -->
+{% if not user.is_authenticated %}
+  <a href="{% url 'account_signup' %}">Регистрация</a> |
+  <a href="{% url 'account_login' %}">Вход</a> |
+  <a href="{% provider_login_url 'yandex' %}">Войти через Яндекс</a>
+{% else %}
+  <p>Привет, {{ user.username }}! <a href="{% url 'account_logout' %}">Выйти</a></p>
+{% endif %}
+
+<hr>
+<!-- Здесь твой список новостей -->
+{% for post in posts %}
+  <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+{% endfor %}
+
+{% endblock %}

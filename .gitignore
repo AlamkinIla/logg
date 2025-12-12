@@ -1,0 +1,21 @@
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+env/
+venv/
+ENV/
+*.env
+
+# Django
+*.sqlite3
+*.log
+media/
+staticfiles/
+.idea/
+*.pyc
+.DS_Store
+
+# Secrets
+*.pem
